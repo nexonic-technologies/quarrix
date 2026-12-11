@@ -1,5 +1,10 @@
 # Quarrix
 
+<p align="center">
+  <a href="https://github.com/nexonic-technologies"><img src="https://img.shields.io/github/followers/nexonic-technologies?label=Follow%20Nexonic&style=social" alt="Follow Nexonic Technologies on GitHub"></a>
+  <a href="https://github.com/nexonic-technologies/quarrix"><img src="https://img.shields.io/github/stars/nexonic-technologies/quarrix?style=social" alt="Star Quarrix on GitHub"></a>
+</p>
+
 **Quarrix — Discover Opportunities. Build Your Career. Grow Your Business.**
 
 A local-first desktop workspace for job discovery, career exploration and business development that keeps your information on your computer.
@@ -59,3 +64,7 @@ International job locations and work arrangements stay distinct during deduplica
 ## Android 1.0.0
 
 The [native Android edition](android/README.md) is a separate mobile application with local opportunity storage, source-linked searches and skill matching. CI validation and production signing are required before public distribution.
+
+---
+
+<p align="center"><sub>Made by <a href="https://nexonictechnologies.com">Nexonic Technologies</a> · <a href="https://github.com/nexonic-technologies"><b>Follow us on GitHub</b></a> for new releases · <a href="https://github.com/nexonic-technologies/quarrix">⭐ Star Quarrix</a> if it helps you</sub></p>
