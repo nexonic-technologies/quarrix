@@ -14,7 +14,7 @@ const common = {
   format: 'cjs',
   sourcemap: dev,
   minify: !dev,
-  external: ['electron', 'better-sqlite3', 'pdfjs-dist', 'all-the-cities'],
+  external: ['electron', 'better-sqlite3', 'pdfjs-dist', 'all-the-cities', '@aws-sdk/client-s3'],
   logLevel: 'info',
 };
 const main = { ...common, entryPoints: ['src/main/index.ts'], outfile: 'out/main/index.js' };
