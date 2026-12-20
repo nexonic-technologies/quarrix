@@ -273,7 +273,15 @@ jobs:
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', TAG: '${{ needs.version.outputs.tag }}', REPO: '${{ github.repository }}' }
         run: |
           {
-            if [ "$TAG" = v4.1.0 ]; then
+            if [ "$TAG" = v4.1.1 ]; then
+              echo "## Quarrix 4.1.1 — Polish and reliability"
+              echo
+              echo "- Tidier screens: aligned filters and search fields, calmer grade badges, quieter empty screens and no stray numbers."
+              echo "- OpenStreetMap searches try a second server when the first is busy, and one failed search no longer holds up the others."
+              echo "- Sending email now asks for your postal address, which is added to every email as the law requires in many countries."
+              echo "- Sample data is never contacted, exported or checked online."
+              echo
+            elif [ "$TAG" = v4.1.0 ]; then
               echo "## Quarrix 4.1 — A calmer look and sample data"
               echo
               echo "- A cleaner, quieter interface: one accent colour, neutral surfaces and thin borders, straight-line charts and a denser lead list. Decorative animations are gone."
