@@ -48,7 +48,7 @@ export function CareerSignals({ tick, go, onSeen }: { tick: number; go: (s: Scre
         <div className="sig-radar" aria-hidden><i /><i /><i /><b /><span className="dot d1" /><span className="dot d2" /><span className="dot d3" /></div>
         <div className="grow">
           <span className="eyebrow"><BellRing size={13} /> Job signals</span>
-          <h2><CountUp to={list.length} /> jobs · <span className="hot-n"><CountUp to={hot} /> strong matches</span></h2>
+          <h2><CountUp to={list.length} /> jobs · <span className={hot ? 'hot-n' : 'muted'}><CountUp to={hot} /> strong matches</span></h2>
           <p className="muted">Quarrix searches the job boards for {radar?.keywords ? <b>{radar.keywords}</b> : 'all jobs'}{radar?.countryName ? <> in <b>{radar.countryName}</b></> : ''} every 6 hours, checks your alerts and followed employers, and scores each posting against your CV.</p>
         </div>
         <button className="btn primary" disabled={scanning} onClick={scan}>{scanning ? <><span className="spinner sm" /> Searching…</> : <><RefreshCw size={14} /> Scan now</>}</button>

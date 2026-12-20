@@ -1,4 +1,4 @@
-// Bridge to the app's background process. In a plain browser (design preview) a small demo dataset is used.
+// Bridge to the app's background process. In a plain browser during development (design preview) a small demo dataset is used.
 export type Lead = {
   id: number; created_at: string; name: string; category: string; address: string; city: string; region: string; country: string; postcode: string;
   lat: number | null; lon: number | null; phone: string; email: string; emails: string; website: string; domain: string; socials: string;
@@ -13,7 +13,8 @@ type Bridge = { call: (ch: string, ...a: unknown[]) => Promise<{ ok: boolean; da
 const bridge = (window as unknown as { quarrix?: Bridge }).quarrix;
 
 export async function call<T = any>(ch: string, ...args: unknown[]): Promise<T> {
-  const r = bridge ? await bridge.call(ch, ...args) : await mock(ch, args);
+  // The demo dataset exists only for the design preview in development; a production build never shows it.
+  const r = bridge ? await bridge.call(ch, ...args) : import.meta.env.DEV ? await mock(ch, args) : { ok: false, error: 'Open Quarrix as the desktop app.' };
   if (!r.ok) throw new Error(r.error);
   return r.data as T;
 }
@@ -22,7 +23,7 @@ export const platform = bridge?.platform ?? 'web';
 export const json = <T = any>(s: string | null | undefined, fallback: T): T => { try { return s ? JSON.parse(s) : fallback; } catch { return fallback; } };
 
 /* ---------- Demo data for the design preview ---------- */
-const demoLeads: Lead[] = [
+const demoData = (): Lead[] => [
   ['Lakeside Dental Studio', 'Dentists', 'Austin', 'TX', 'US', 'lakesidedental.com', 'hello@lakesidedental.com', '+1 512 555 0142', 4.8, 212, 62, 'new'],
   ['Hill Country Smiles', 'Dentists', 'Austin', 'TX', 'US', 'hillcountrysmiles.com', 'frontdesk@hillcountrysmiles.com', '+1 512 555 0177', 4.6, 98, 41, 'contacted'],
   ['Barton Creek Orthodontics', 'Dentists', 'Austin', 'TX', 'US', 'bartoncreekortho.com', '', '+1 512 555 0110', 4.9, 341, 18, 'new'],
@@ -43,6 +44,7 @@ const demoLeads: Lead[] = [
 })) as Lead[];
 
 async function mock(ch: string, args: unknown[]): Promise<{ ok: boolean; data?: unknown; error?: string }> {
+  const demoLeads = demoData();
   const data: Record<string, () => unknown> = {
     'app:info': () => ({ version: '0.1.0', platform: 'web', categories: [], providers: { none: {}, anthropic: { label: 'Anthropic Claude', keyed: true }, openai: { label: 'OpenAI', keyed: true }, ollama: { label: 'Ollama (on this computer, free)', keyed: false, local: true } } }),
     'settings:get': () => ({ theme: 'system', profile: { company: 'Nexonic Technologies', name: 'Shahrukh Khalid', title: 'Founder', website: 'nexonictechnologies.com', phone: '', address: '', services: 'Fast websites, SEO and Google Business Profile work for local businesses.', tone: 'friendly and professional', language: 'English' }, ai: { provider: 'none', model: '', baseUrl: '', apiKey: '' }, sources: { googleMaps: true, osm: true, places: false, placesKey: '', pagespeedKey: '', mapsDelayMs: 1600, maxPerSearch: 60 }, enrich: { auto: true, audit: false, pages: 3 }, email: { preset: 'gmail', fromName: '', fromEmail: '', smtpHost: 'smtp.gmail.com', smtpPort: 587, smtpSecure: false, smtpUser: '', smtpPass: '', imapOn: false, imapHost: 'imap.gmail.com', imapPort: 993, imapUser: '', imapPass: '', dailyLimit: 40, warmStart: 10, warmStep: 3, gapMinutes: 4, windowStart: 9, windowEnd: 17, weekdaysOnly: true, followups: [3, 7], unsubscribeLine: true }, whatsapp: { mode: 'assisted', cloudToken: '', phoneNumberId: '', defaultCountry: 'US' } }),

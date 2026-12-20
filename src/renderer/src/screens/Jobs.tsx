@@ -178,7 +178,7 @@ export function Jobs() {
         <div className="finder-text">
           <span className="eyebrow" key={mode}><Briefcase size={13} /> {busy ? 'Searching every board…' : ranking ? 'Matching jobs to your CV…' : mode === 'done' ? 'Jobs found' : 'Job search'}</span>
           <h2 className="hero-title"><RiseText text="Your next" /> <RotatingWord words={['developer', 'designer', 'marketing', 'remote', 'data', 'teaching', 'sales']} /> <RiseText text="job, from every board." /></h2>
-          <RiseText as="p" text="LinkedIn, Indeed, Google Jobs, Rozee and remote boards, searched together and matched to your CV." />
+          <RiseText as="p" text="Remote and regional job boards and the employers you follow, searched together and matched to your CV." />
         </div>
         <div className="finder-form">
           <Combo free typed options={TITLE_OPTIONS} value={kw} onChange={setKw} onEnter={() => run()} icon={<SearchIcon size={16} />} placeholder="Job title or skill: pick or type your own" />

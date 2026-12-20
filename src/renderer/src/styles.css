@@ -1151,3 +1151,48 @@ table.leads .name:hover .t { color: var(--violet); }
 .kcard:hover .kmove, .kcard:focus-within .kmove { opacity: 1; }
 @media (hover: none) { .kmove { opacity: 1; } }
 .kcard button.link { display: block; text-align: left; padding: 0; justify-content: flex-start; }
+
+/* Audit fixes, 4.1.1 */
+.settings section { max-width: none; }
+.note { background: var(--panel-2); border-color: var(--line); border-radius: var(--radius-m); }
+.hot-n { color: var(--red); }
+.sig-radar { display: none; }
+.sig-hero { gap: 14px; }
+.io-card.drop { border: 1px dashed var(--line-2); background: var(--panel); }
+.io-card.drop:hover { border-color: var(--violet); background: var(--panel-2); }
+.io-art { width: 58px; height: 58px; }
+.io-art .tile:not(.main) { display: none; }
+.tile.main, .tile.main.c { left: 0; top: 0; animation: none; background: var(--violet-soft); color: var(--violet); border: 1px solid var(--accent-line); }
+.empty { padding: 40px 20px 44px; }
+.empty-art { display: block; margin: 0 auto; }
+.stage.new i { background: var(--violet); }
+.grade { width: 22px; height: 22px; border-radius: 6px; font: 700 12px var(--font); }
+.grade.gA { background: #e7f4ec; color: var(--ok); box-shadow: inset 0 0 0 1px #c3e4cf; }
+.grade.gB { background: var(--violet-soft); color: var(--violet); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.grade.gC { background: #fbf1e6; color: var(--warn); box-shadow: inset 0 0 0 1px #efd5b5; }
+.grade.gD { background: var(--panel-2); color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
+table.leads td:has(> .grade) { white-space: normal; min-width: 190px; max-width: 220px; line-height: 1.35; }
+table.leads td:has(> .grade) .sub { font-size: 11.5px; }
+table.leads td:has(> .grade) .evidence-meter { max-width: 120px; height: 4px; }
+progress, .quality-overview progress, .evidence-meter, .trend-row progress { accent-color: var(--violet); }
+.trend-row progress[aria-label="Vacancies observed"] { accent-color: var(--info); }
+.toolbar { gap: 8px; }
+.toolbar > .search-box { flex: 2 1 260px; }
+.toolbar > .select, .toolbar > .input { flex: 1 1 140px; max-width: 210px; height: 34px; box-shadow: none; }
+.finder-form > .fbox:first-child { flex: 1.6 1 240px; }
+.finder-form > .fbox { flex: 1 1 180px; min-width: 0; }
+.fbox:focus-within { border-color: var(--violet); box-shadow: 0 0 0 3px #e3e1f7; color: var(--violet); }
+.fbox { border-radius: var(--radius-s); }
+.search-box { border-radius: var(--radius-s); border-color: var(--line-2); box-shadow: none; }
+.search-box:focus-within { border-color: var(--violet); box-shadow: 0 0 0 3px #e3e1f7; }
+.fbox input:focus-visible, .search-box input:focus-visible, .combo input:focus-visible { outline: none; }
+table.leads td:has(> .grade) { min-width: 0; max-width: none; white-space: nowrap; }
+table.leads td:has(> .grade) .sub { display: none; }
+table.leads td:has(> .grade) .evidence-meter { display: inline-block; vertical-align: middle; width: 48px; margin: 0 0 0 8px; }
+.finder-form > .fbox:first-child { flex: 1.4 1 200px; }
+.finder-form > .fbox { flex: 1 1 140px; }
+.finder-form > .btn.go { flex: none; }
+@media (min-width: 900px) { .finder-form { flex-wrap: nowrap; } }
+table.leads td:has(> .grade) .evidence-meter { width: 40px; }
+.finder-form > .fbox:first-child { min-width: 200px; flex-shrink: 0.4; }
+.finder-form > .fbox:not(:first-child) { flex-shrink: 1.4; }
