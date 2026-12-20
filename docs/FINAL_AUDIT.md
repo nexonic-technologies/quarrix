@@ -1,4 +1,11 @@
-# Final audit, v4.0.0 desktop candidate
+# Final audit
+
+## v4.0.0 (released 24 Nov 2026)
+
+- Desktop-only distribution. The web edition and its server code were removed in #33; there is no hosted version.
+- International job locations and work arrangements stay distinct during deduplication; job-board failures are reported instead of treated as empty results; completed provider deadlines release their timers.
+- [Release](https://github.com/nexonic-technologies/quarrix/releases/tag/v4.0.0): installed-app smoke tests passed on Linux (AppImage and deb), macOS and Windows. Windows builds are unsigned and macOS is ad-hoc signed until code signing (QF-121) is available.
+- Android 1.0.0 was added in #34 and is built by its own CI. It is released separately once signed and device-tested.
 
 ## Combined v3.6–v3.9 desktop milestone
 

@@ -7,9 +7,11 @@
 
 **Quarrix — Discover Opportunities. Build Your Career. Grow Your Business.**
 
-A local-first desktop workspace for job discovery, career exploration and business development that keeps your information on your computer.
+A local-first workspace for job discovery, career exploration and business development that keeps your information on your device.
 
-**Download:** [latest release](https://github.com/nexonic-technologies/quarrix/releases/latest) for macOS (Apple silicon and Intel), Windows and Linux.
+**Download:** [latest release](https://github.com/nexonic-technologies/quarrix/releases/latest) for macOS (Apple silicon and Intel), Windows and Linux. An Android edition is in the same repository.
+
+Quarrix is offline, installable software only. There is no hosted web version and no account to create.
 
 ## What it does
 
@@ -63,7 +65,7 @@ International job locations and work arrangements stay distinct during deduplica
 
 ## Android 1.0.0
 
-The [native Android edition](android/README.md) is a separate mobile application with local opportunity storage, source-linked searches and skill matching. CI validation and production signing are required before public distribution.
+The [native Android edition](android/README.md) is a separate mobile application with local opportunity storage, source-linked searches and skill matching. Android CI builds and tests it on every change. Signed APK and AAB files are published as separate `android-v*` releases once they have been tested on a real device.
 
 ---
 
