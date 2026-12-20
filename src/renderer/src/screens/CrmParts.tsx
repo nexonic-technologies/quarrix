@@ -96,6 +96,13 @@ export function DataSettings({ s, set }: { s: any; set: (p: string, v: unknown) 
   const [fields, setFields] = useState<any[]>([]);
   const [nf, setNf] = useState({ entity: 'lead', label: '', type: 'text', options: '' });
   const [pass, setPass] = useState('');
+  const [sample, setSample] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
+  useEffect(() => { call<{ loaded: boolean }>('sample:status').then((r) => setSample(!!r?.loaded)).catch(() => {}); }, []);
+  const sampleAction = async (ch: string, done: string) => {
+    setSampleBusy(true);
+    try { await call(ch); setSample(ch === 'sample:load'); toast.push(done); } catch (e: any) { toast.push(e.message, true); } finally { setSampleBusy(false); }
+  };
   const [defaults, setDefaults] = useState<any[]>([]);
   const load = () => call<any[]>('fields:list').then((x) => setFields(x ?? []));
   useEffect(() => { void load(); call<any[]>('crm:stages').then((x) => setDefaults(x ?? [])); }, []);
@@ -125,6 +132,13 @@ export function DataSettings({ s, set }: { s: any; set: (p: string, v: unknown) 
         {nf.type === 'select' && <input className="input" placeholder="Choices, comma separated" value={nf.options} onChange={(e) => setNf({ ...nf, options: e.target.value })} />}
         {nf.type === 'formula' && <input className="input" placeholder='e.g. if(rating < 4, "Needs reviews", "OK")' value={nf.options} onChange={(e) => setNf({ ...nf, options: e.target.value })} />}
         <button className="btn small" disabled={!nf.label} onClick={async () => { try { await call('fields:save', { ...nf, options: nf.type === 'formula' ? [nf.options] : nf.options.split(',') }); setNf({ ...nf, label: '', options: '' }); void load(); } catch (e: any) { toast.push(e.message, true); } }}><Plus size={13} /> Add</button>
+      </div>
+
+      <h2 style={{ marginTop: 14 }}>Sample data</h2>
+      <p className="muted small" style={{ margin: 0 }}>Fill Quarrix with fictional businesses, deals, tasks and saved jobs to see every screen working. Sample records are tagged "Sample data", never contacted, and removed in one click without touching your own records.</p>
+      <div className="row" style={{ gap: 6 }}>
+        {sample ? <button className="btn" disabled={sampleBusy} onClick={() => sampleAction('sample:remove', 'Sample data removed')}>Remove sample data</button>
+          : <button className="btn" disabled={sampleBusy} onClick={() => sampleAction('sample:load', 'Sample data added')}>Add sample data</button>}
       </div>
 
       <h2 style={{ marginTop: 14 }}>Backups</h2>

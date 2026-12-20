@@ -48,6 +48,7 @@ import { pathToFileURL } from 'node:url';
 import { autoUpdater } from 'electron-updater';
 import * as db from './db';
 import * as jobs from './jobs';
+import * as demo from './demo';
 import * as mail from './mail';
 import * as wa from './whatsapp';
 import { effectiveModel, listModels, PROVIDERS, rankFree, useBackups, useModelGuard } from './ai';
@@ -327,6 +328,9 @@ function registerIpc() {
   handle('leads:update', (id: number, patch) => { db.updateLead(id, patch); if (patch.status === 'do_not_contact') { const l = db.getLead(id); if (l?.email) db.suppress(l.email, 'marked do not contact'); db.cancelPending(id, 'Marked do not contact'); } return db.getLead(id); });
   handle('leads:delete', (ids: number[]) => db.deleteLeads(ids));
   handle('leads:enrich', async (ids: number[]) => { for (const id of ids) db.updateLead(id, { enriched_at: null }); await jobs.runEnrichment([...ids]); return ids.length; });
+  handle('sample:status', () => ({ loaded: demo.hasSample() }));
+  handle('sample:load', () => { const r = demo.loadSample(); send('leads'); return r; });
+  handle('sample:remove', () => { const r = demo.removeSample(); send('leads'); return r; });
   handle('leads:add', (l) => db.upsertLead({ ...(l ?? {}), source: 'manual', client: scope.current() })[0]); // filed in the selected workspace
 
   handle('draft:create', (ids: number[]) => createDrafts(ids, () => send('drafts')));

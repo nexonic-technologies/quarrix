@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 236" width="380" height="236" role="img" aria-label="Find your next job"><title>Find your next job</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}.pulse{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.35}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<rect x=".5" y=".5" width="379" height="235" rx="14" fill="#ffffff" stroke="#e3e0d8"/>
+<g transform="translate(24 24)" fill="none" stroke="#3730a3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="24" height="17" rx="3"/><path d="M11 11V7h10v4M4 18h24"/></g>
+<text x="28" y="88" font-size="20" font-weight="700" letter-spacing="-0.4" fill="#17181a">Find your next job</text>
+<text x="28" y="120" font-size="14" fill="#4d4f55">12 job feeds and employer pages.</text><text x="28" y="142" font-size="14" fill="#4d4f55">Trust score on every posting.</text><text x="28" y="164" font-size="14" fill="#4d4f55">Match jobs to your CV, track applications.</text>
+<line x1="28" y1="188" x2="352" y2="188" stroke="#e3e0d8"/>
+<circle class="pulse" cx="34" cy="210" r="4" fill="#15803d"/><text x="46" y="214" font-size="12.5" font-weight="600" fill="#4d4f55">1,016 occupations</text></svg>
