@@ -18,6 +18,10 @@ JDK 21, Gradle 9.6.1, Android SDK 36. From `android/`:
 gradle :app:assembleDebug :app:lintDebug :app:bundleRelease
 ```
 
-GitHub Android CI builds the debug APK and unsigned release bundle as validation artifacts. A public APK/AAB requires a persistent owner-controlled signing key, device validation and explicit release approval. Never commit a signing key. Debug artifacts are not production releases. Desktop versions and Android versions are independent.
+GitHub Android CI builds the debug APK and unsigned release bundle as validation artifacts.
+
+## Releasing
+
+Signed builds come from the **Android release** workflow (Actions, Run workflow, or push a tag `android-v<versionName>`). It needs four repository secrets: `QUARRIX_KEYSTORE_BASE64` (the keystore file, base64), `QUARRIX_KEYSTORE_PASSWORD`, `QUARRIX_KEY_ALIAS` and `QUARRIX_KEY_PASSWORD`. Keep the same key for every release, or phones can't update. The workflow refuses to run without the secrets, checks the signatures, and publishes the APK, AAB and SHA256SUMS as an `android-v<version>` release that is not marked latest, so the desktop download link is unchanged. Raise `versionCode` and `versionName` in `app/build.gradle` before each new release. Test the APK on a real phone before announcing it. Never commit a signing key. Debug artifacts are not production releases. Desktop versions and Android versions are independent.
 
 Profile keywords, saved records and tracking state are stored in app-private preferences, excluded from backup. Clear app data to remove them. Searches contact the selected public sources directly; no profile data is sent. Android edition currently has no desktop sync or full desktop feature parity.
