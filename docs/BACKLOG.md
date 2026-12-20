@@ -1,5 +1,7 @@
 # Quarrix backlog status (QF-001 to QF-124)
 
+**v4.1.0 (Dec 2026):** calmer interface (one accent colour, neutral surfaces, no decorative animation) and one-click sample data (QF-115). Release verification runs in the release workflow.
+
 **v4.0.0 released (24 Nov 2026):** international job deduplication, provider failure reporting and deadline cleanup. Installed-app smoke tests passed on Linux, macOS and Windows; see the [release](https://github.com/nexonic-technologies/quarrix/releases/tag/v4.0.0). The web edition is retired: Quarrix ships only as installable desktop and Android apps. Existing external blockers unchanged.
 
 **Android 1.0.0:** native app in `android/`, built and tested by Android CI. Public release waits for a signed build and a real-device test.
