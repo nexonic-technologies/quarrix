@@ -18,7 +18,7 @@ export type Geo = { lat: number; lon: number; km: number; poly?: [number, number
 const hav = (a: [number, number], b: [number, number]) => { const r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 const TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-const dotIcon = (color = '#7c3aed') => L.divIcon({ className: '', html: `<span style="display:block;width:12px;height:12px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></span>`, iconSize: [12, 12] });
+const dotIcon = (color = '#3730a3') => L.divIcon({ className: '', html: `<span style="display:block;width:12px;height:12px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></span>`, iconSize: [12, 12] });
 
 function useMap(ref: React.RefObject<HTMLDivElement | null>, center: [number, number], zoom: number) {
   const map = useRef<L.Map | null>(null);
@@ -58,14 +58,14 @@ export function MapPicker({ value, onChange, onClose }: { value: Geo | null; onC
     if (!m) return;
     circle.current?.remove(); marker.current?.remove();
     if (!g) return;
-    circle.current = L.circle([g.lat, g.lon], { radius: g.km * 1000, color: '#7c3aed', weight: 2, fillOpacity: 0.08 }).addTo(m);
+    circle.current = L.circle([g.lat, g.lon], { radius: g.km * 1000, color: '#3730a3', weight: 2, fillOpacity: 0.08 }).addTo(m);
     marker.current = L.marker([g.lat, g.lon], { icon: dotIcon(), keyboard: false }).addTo(m);
   }, [g, map]);
   useEffect(() => {
     const m = map.current;
     if (!m) return;
     polyLayer.current?.remove();
-    if (mode === 'area' && pts.length) polyLayer.current = L.polygon(pts, { color: '#7c3aed', weight: 2, fillOpacity: 0.08 }).addTo(m);
+    if (mode === 'area' && pts.length) polyLayer.current = L.polygon(pts, { color: '#3730a3', weight: 2, fillOpacity: 0.08 }).addTo(m);
     if (mode === 'area') { circle.current?.remove(); marker.current?.remove(); }
   }, [pts, mode, map]);
   const areaGeo = (): Geo | null => {
@@ -198,7 +198,7 @@ export function LeadMap({ leads, onOpen }: { leads: { id: number; name: string; 
     layer.current?.remove();
     const cluster = (L as any).markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50 });
     for (const l of pts) {
-      const mk = L.marker([l.lat!, l.lon!], { icon: dotIcon(l.status === 'won' ? '#16a34a' : l.status === 'new' ? '#7c3aed' : '#f59e0b'), title: l.name });
+      const mk = L.marker([l.lat!, l.lon!], { icon: dotIcon(l.status === 'won' ? '#15803d' : l.status === 'new' ? '#3730a3' : '#b45309'), title: l.name });
       const div = document.createElement('div');
       const b = document.createElement('b'); b.textContent = l.name;
       const sm = document.createElement('div'); sm.textContent = [l.category, l.city].filter(Boolean).join(' · ');

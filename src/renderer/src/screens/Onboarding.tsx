@@ -14,13 +14,14 @@ export function Onboarding({ onDone }: { onDone: (ws: Ws | null) => void }) {
   const [preset, setPreset] = useState('web');
   const [country, setCountry] = useState('');
   const [presets, setPresets] = useState<Record<string, { label: string; icp: any }>>({});
-  const [busy,setBusy]=useState(false);const modal=useRef<HTMLDivElement>(null);
+  const [busy,setBusy]=useState(false);const [sample,setSample]=useState(false);const modal=useRef<HTMLDivElement>(null);
   useEffect(() => { call<any>('icp:presets').then((x) => setPresets(x ?? {})).catch(()=>{});modal.current?.querySelector('button')?.focus(); }, []);
   const finish = async () => {
     setBusy(true);try {
       const s = await call<any>('settings:get');
       const icp = { ...(s.icp ?? {}), preset, ...(presets[preset]?.icp ?? {}), countries: country ? [country] : [] };
       await call('settings:save', { onboarded: true, workspace: ws, profile: { ...s.profile, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) }, ...(ws !== 'career' ? { icp } : {}) });
+      if (sample) await call('sample:load').catch(()=>{});
       onDone(ws);
     } catch (e: any) { toast.push(e.message, true); } finally {setBusy(false);}
   };
@@ -66,6 +67,7 @@ export function Onboarding({ onDone }: { onDone: (ws: Ws | null) => void }) {
               <li>Nothing is emailed until you connect a mailbox and approve sending in Settings → Email.</li>
             </ul>
             <p className="muted small" style={{ margin: 0 }}>The full list is in Settings → Privacy.</p>
+            <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={sample} onChange={(e) => setSample(e.target.checked)} /> Add sample data so I can look around first (remove it any time in Settings → Pipeline and data)</label>
           </>}
         </div>
         <footer className="row" style={{ justifyContent: 'space-between' }}>

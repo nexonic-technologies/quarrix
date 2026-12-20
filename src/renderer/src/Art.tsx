@@ -10,9 +10,9 @@ export function Logo({ size = 34 }: { size?: number }) {
   return (
     <svg className="logo" width={size} height={size} viewBox="0 0 40 40" aria-hidden>
       <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a78bfa" /><stop offset="0.55" stopColor="#7c3aed" /><stop offset="1" stopColor="#4c1d95" /></linearGradient>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#433bb8" /><stop offset="1" stopColor="#312e81" /></linearGradient>
       </defs>
-      <rect width="40" height="40" rx="11" fill="url(#lg)" />
+      <rect width="40" height="40" rx="9" fill="url(#lg)" />
       <g className="logo-spin">{dots}</g>
       <path d="M26 26l5 5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
@@ -25,10 +25,10 @@ const HUES: [string, string][] = [
 ];
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
-  const [a, b] = HUES[hash(name) % HUES.length];
+  const [, b] = HUES[hash(name) % HUES.length];
   const initials = name.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
   return (
-    <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.38, background: `linear-gradient(135deg, ${a}, ${b})` }} aria-hidden>
+    <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.36, background: `color-mix(in srgb, ${b} 12%, #fff)`, color: `color-mix(in srgb, ${b} 70%, #000)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${b} 22%, #fff)` }} aria-hidden>
       {initials}
     </span>
   );
@@ -51,14 +51,12 @@ export function Sparkline({ data, w = 120, h = 36, color = 'var(--violet)' }: { 
   const pts = data.map((v, i) => [(i / Math.max(1, data.length - 1)) * w, h - 3 - (v / max) * (h - 6)]);
   const d = pts.map(([x, y], i) => {
     if (!i) return `M${x},${y}`;
-    const [px, py] = pts[i - 1];
-    const cx = (px + x) / 2;
-    return `C${cx},${py} ${cx},${y} ${x},${y}`;
+    return `L${x},${y}`;
   }).join(' ');
   const id = 'sp' + hash(data.join(',') + color);
   return (
     <svg className="spark-line" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden>
-      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity="0.3" /><stop offset="1" stopColor={color} stopOpacity="0" /></linearGradient></defs>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity="0.14" /><stop offset="1" stopColor={color} stopOpacity="0" /></linearGradient></defs>
       <path d={`${d} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} />
       <path className="draw" d={d} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" />
     </svg>

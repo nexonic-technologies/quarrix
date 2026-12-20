@@ -152,7 +152,7 @@ Source: Quarrix_Missing_Features_Backlog.md. **Done** = built and covered by an 
 | QF-112 | Job post provenance and age | P1 | Done | Seen dates, repost detection, yearly salary | test/int/records.int.ts |
 | QF-113 | Job result exports | P2 | Done | jobstore.exportSaved CSV/JSON/Markdown; buttons in My applications | test/int/verify.int.ts (real SQLite and app code; outside services answered by recorded HTTP) |
 | QF-114 | Guided first-launch wizard | P1 | Done | Onboarding.tsx (purpose, profile, ideal customer, privacy), skippable | installed-app smoke test (src/main/smoke.ts) on macOS, Windows and Linux in every release |
-| QF-115 | One-click offline sample/demo data | P1 | Not done (owner decision) | Conflicts with the owner's "real data only" rule; the browser preview keeps its demo data, the app does not | — |
+| QF-115 | One-click offline sample/demo data | P1 | Done | Approved by the owner (Dec 2026). demo.ts: 22 fictional businesses on .example addresses, deals, tasks and saved jobs, tagged "Sample data"; added from onboarding or Settings → Pipeline and data, removed in one click without touching real records | test/int/sample.int.ts |
 | QF-116 | Distinct Business and Career workspaces | P1 | Done | Business, Career and Both workspaces; menu filtered | installed-app smoke test (src/main/smoke.ts) on macOS, Windows and Linux in every release |
 | QF-117 | Advanced search preview and estimate | P1 | Done | jobs.previewSearch; Find → Preview (0.13.0) | preview; live-verified in v0.23.0 release |
 | QF-118 | Safe export wizard with field mapping | P2 | Done | Export columns, do-not-contact left out by default | test/int/records.int.ts |

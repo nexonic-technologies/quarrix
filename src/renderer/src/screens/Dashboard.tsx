@@ -14,10 +14,10 @@ type Dash = {
   activity: { id: number; at: string; type: string; detail: string; name: string | null }[];
 };
 const SERIES = [
-  { key: 'leads', label: 'Leads found', color: '#7c3aed' },
-  { key: 'sent', label: 'Emails sent', color: '#06b6d4' },
-  { key: 'replies', label: 'Replies', color: '#16a34a' },
-  { key: 'applied', label: 'Job applications', color: '#f59e0b' },
+  { key: 'leads', label: 'Leads found', color: '#3730a3' },
+  { key: 'sent', label: 'Emails sent', color: '#0e7490' },
+  { key: 'replies', label: 'Replies', color: '#15803d' },
+  { key: 'applied', label: 'Job applications', color: '#b45309' },
 ] as const;
 const SRC: Record<string, string> = { gmaps: 'Google Maps', osm: 'OpenStreetMap', places: 'Places API', web: 'Web search', yelp: 'Yelp', yellowpages: 'Yellow Pages', yell: 'Yell', hotfrog: 'Hotfrog', tomtom: 'TomTom', foursquare: 'Foursquare', reddit: 'Job posts', import: 'Imported', manual: 'Added by you' };
 const ago = (iso: string) => { const s = (Date.now() - +new Date(iso)) / 1000; return s < 60 ? 'just now' : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : `${Math.floor(s / 86400)} d ago`; };
@@ -43,15 +43,14 @@ function PerfChart({ days, series, on }: { days: string[]; series: Dash['series'
   const y = (v: number) => H - P.b - (v / top) * (H - P.t - P.b);
   const path = (vals: number[]) => vals.map((v, i) => {
     if (!i) return `M${x(0)},${y(v)}`;
-    const cx = (x(i - 1) + x(i)) / 2;
-    return `C${cx},${y(vals[i - 1])} ${cx},${y(v)} ${x(i)},${y(v)}`;
+    return `L${x(i)},${y(v)}`;
   }).join(' ');
   const label = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   return (
     <div className="perf">
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" onMouseLeave={() => setHover(null)}
         onMouseMove={(e) => { const r = ref.current!.getBoundingClientRect(); const px = ((e.clientX - r.left) / r.width) * W; setHover(Math.max(0, Math.min(days.length - 1, Math.round(((px - P.l) / (W - P.l - P.r)) * (days.length - 1))))); }}>
-        <defs>{SERIES.map((s) => <linearGradient key={s.key} id={`g-${s.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s.color} stopOpacity="0.28" /><stop offset="1" stopColor={s.color} stopOpacity="0" /></linearGradient>)}</defs>
+        <defs>{SERIES.map((s) => <linearGradient key={s.key} id={`g-${s.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s.color} stopOpacity="0.1" /><stop offset="1" stopColor={s.color} stopOpacity="0" /></linearGradient>)}</defs>
         {[0, 1, 2, 3, 4].map((k) => <g key={k}><line x1={P.l} x2={W - P.r} y1={y(k * step)} y2={y(k * step)} className="grid" /><text x={P.l - 8} y={y(k * step) + 4} className="axis" textAnchor="end">{k * step}</text></g>)}
         {days.map((d, i) => (i % Math.ceil(days.length / 7) === 0 || i === days.length - 1) && <text key={d} x={x(i)} y={H - 6} className="axis" textAnchor="middle">{label(d)}</text>)}
         {active.map((s) => (
@@ -111,10 +110,10 @@ export function Dashboard({ tick, go, workspace }: { tick: number; go: (s: Scree
   ] as [string, number][] : [], [d]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <div className="page"><div className="dash-loading" role="status">{failed ? <button className="btn" onClick={() => location.reload()}>Try again</button> : <><span className="spinner" />Loading your numbers…</>}</div></div>;
   const kpis = [
-    { label: 'Leads found', icon: Building2, color: '#7c3aed', n: t.leads, sub: `${t.leadsToday} today`, now: t.leadsWeek, prev: t.leadsPrevWeek, line: d.series.leads, to: 'leads' as Screen },
-    { label: 'Emails sent', icon: Send, color: '#06b6d4', n: t.sent, sub: `${t.sentToday} today · ${t.scheduled} queued`, now: t.sentWeek, prev: t.sentPrevWeek, line: d.series.sent, to: 'outreach' as Screen },
-    { label: 'Replies', icon: MessageCircleReply, color: '#16a34a', n: t.replies, sub: `${t.sent ? Math.round((t.replies / t.sent) * 100) : 0}% reply rate`, now: t.repliesWeek, prev: t.repliesPrevWeek, line: d.series.replies, to: 'outreach' as Screen },
-    { label: 'Job applications', icon: Briefcase, color: '#f59e0b', n: t.applied, sub: `${d.jobStatus.Interview} interviews · ${d.jobStatus.Offer} offers`, now: t.appliedWeek, prev: t.appliedPrevWeek, line: d.series.applied, to: 'jobs' as Screen },
+    { label: 'Leads found', icon: Building2, color: '#3730a3', n: t.leads, sub: `${t.leadsToday} today`, now: t.leadsWeek, prev: t.leadsPrevWeek, line: d.series.leads, to: 'leads' as Screen },
+    { label: 'Emails sent', icon: Send, color: '#0e7490', n: t.sent, sub: `${t.sentToday} today · ${t.scheduled} queued`, now: t.sentWeek, prev: t.sentPrevWeek, line: d.series.sent, to: 'outreach' as Screen },
+    { label: 'Replies', icon: MessageCircleReply, color: '#15803d', n: t.replies, sub: `${t.sent ? Math.round((t.replies / t.sent) * 100) : 0}% reply rate`, now: t.repliesWeek, prev: t.repliesPrevWeek, line: d.series.replies, to: 'outreach' as Screen },
+    { label: 'Job applications', icon: Briefcase, color: '#b45309', n: t.applied, sub: `${d.jobStatus.Interview} interviews · ${d.jobStatus.Offer} offers`, now: t.appliedWeek, prev: t.appliedPrevWeek, line: d.series.applied, to: 'jobs' as Screen },
   ];
   const fmax = Math.max(1, ...funnel.map((f) => f[1]));
   const smax = Math.max(1, ...d.sources.map((s) => s.n));
@@ -165,8 +164,8 @@ export function Dashboard({ tick, go, workspace }: { tick: number; go: (s: Scree
         {workspace !== 'business' && <div className="panel panel-pad">
           <div className="panel-title"><h2>Job hunt</h2><button className="btn small ghost" onClick={() => go('jobs')}>Open <ArrowUpRight size={13} /></button></div>
           <Donut parts={[
-            { label: 'Saved', n: d.jobStatus.Saved, color: '#c4b5fd' }, { label: 'Applied', n: d.jobStatus.Applied, color: '#7c3aed' },
-            { label: 'Interview', n: d.jobStatus.Interview, color: '#06b6d4' }, { label: 'Offer', n: d.jobStatus.Offer, color: '#16a34a' }, { label: 'Rejected', n: d.jobStatus.Rejected, color: '#f43f5e' },
+            { label: 'Saved', n: d.jobStatus.Saved, color: '#c9c6ee' }, { label: 'Applied', n: d.jobStatus.Applied, color: '#3730a3' },
+            { label: 'Interview', n: d.jobStatus.Interview, color: '#0e7490' }, { label: 'Offer', n: d.jobStatus.Offer, color: '#15803d' }, { label: 'Rejected', n: d.jobStatus.Rejected, color: '#f43f5e' },
           ]} />
         </div>}
         {workspace !== 'career' && <div className="panel panel-pad live">

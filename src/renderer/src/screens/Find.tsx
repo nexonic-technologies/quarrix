@@ -136,9 +136,9 @@ export function Find({ tick, go }: { tick: number; go: (s: Screen) => void }) {
         const replied = (stats.byStatus.replied ?? 0) + (stats.byStatus.interested ?? 0);
         const cards: [string, number, string, typeof Mail, string, number[]][] = [
           ['b1', stats.total, 'businesses saved', Building2, 'var(--violet)', per.map((x) => x.leads)],
-          ['b2', stats.withEmail, 'with an email address', Mail, '#06b6d4', []],
-          ['b3', stats.withPhone, 'with a phone number', Phone, '#ec4899', []],
-          ['b4', replied, 'replied to you', MessageCircleReply, '#f59e0b', per.map((x) => x.sent)],
+          ['b2', stats.withEmail, 'with an email address', Mail, '#3730a3', []],
+          ['b3', stats.withPhone, 'with a phone number', Phone, '#3730a3', []],
+          ['b4', replied, 'replied to you', MessageCircleReply, '#3730a3', per.map((x) => x.sent)],
         ];
         const stageMax = Math.max(1, ...STAGES.map(([k]) => stats.byStatus[k] ?? 0));
         return (
