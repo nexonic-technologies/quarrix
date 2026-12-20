@@ -1,6 +1,8 @@
 # Quarrix backlog status (QF-001 to QF-124)
 
-**v4.0.0 desktop candidate:** international job deduplication, provider failure reporting and deadline cleanup. Existing external blockers unchanged; installer/live verification pending.
+**v4.0.0 released (24 Nov 2026):** international job deduplication, provider failure reporting and deadline cleanup. Installed-app smoke tests passed on Linux, macOS and Windows; see the [release](https://github.com/nexonic-technologies/quarrix/releases/tag/v4.0.0). The web edition is retired: Quarrix ships only as installable desktop and Android apps. Existing external blockers unchanged.
+
+**Android 1.0.0:** native app in `android/`, built and tested by Android CI. Public release waits for a signed build and a real-device test.
 
 **v3.5.0 candidate:** combined regional discovery, local career portfolio, quotation-only PDF, currency-separated forecast and lifecycle, universal search and favorites, dashboard preferences and backup verification/cancellation. The 17 external blockers remain unchanged. Live and installer verification pending.
 
