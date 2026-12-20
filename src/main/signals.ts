@@ -106,9 +106,9 @@ export async function run(notify: Notify, force = false) {
     }
     // Stale data (QF-030): send old leads back through the website check, a few each run; the snapshot diff raises "changed" signals.
     const fresh = load().freshDays ?? 90;
-    if (fresh > 0) db.raw().prepare(`UPDATE leads SET enriched_at = NULL WHERE id IN (SELECT id FROM leads WHERE enriched_at IS NOT NULL AND enriched_at < ? AND status NOT IN ('lost','do_not_contact') ORDER BY enriched_at LIMIT ?)`).run(new Date(Date.now() - fresh * DAY).toISOString(), Math.max(5, Math.round(cfg.perRun / 3)));
+    if (fresh > 0) db.raw().prepare(`UPDATE leads SET enriched_at = NULL WHERE id IN (SELECT id FROM leads WHERE source <> 'sample' AND enriched_at IS NOT NULL AND enriched_at < ? AND status NOT IN ('lost','do_not_contact') ORDER BY enriched_at LIMIT ?)`).run(new Date(Date.now() - fresh * DAY).toISOString(), Math.max(5, Math.round(cfg.perRun / 3)));
     // 2. Health checks on leads you have not contacted to death yet, oldest check first.
-    const due = db.raw().prepare(`SELECT * FROM leads WHERE status NOT IN ('won','lost','do_not_contact') AND source <> 'reddit'
+    const due = db.raw().prepare(`SELECT * FROM leads WHERE status NOT IN ('won','lost','do_not_contact') AND source NOT IN ('reddit', 'sample')
       AND (checked_at IS NULL OR checked_at < ?) ORDER BY (checked_at IS NOT NULL), checked_at LIMIT ?`).all(new Date(Date.now() - cfg.everyDays * DAY).toISOString(), cfg.perRun) as db.Lead[];
     const before = (db.raw().prepare("SELECT COUNT(*) n FROM signals WHERE level = 'hot'").get() as { n: number }).n;
     for (const lead of due) { await checkLead(lead).catch(() => undefined); notify('signals'); }

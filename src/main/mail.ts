@@ -46,7 +46,9 @@ export async function sendReport(leadId: number) {
 
 export function footer(s: Settings) {
   const lines = [signature(s)];
+  // The sender's postal address is always included; the opt-out sentence can be switched off, the List-Unsubscribe header stays.
   if (s.email.unsubscribeLine) lines.push('', `${s.profile.address ? s.profile.address + '\n' : ''}If you'd rather not hear from me, reply "unsubscribe" and I won't email again.`);
+  else if (s.profile.address) lines.push('', s.profile.address);
   return lines.join('\n');
 }
 

@@ -134,6 +134,16 @@ async function runSearches() {
   const s = db.nextQueuedSearch();
   if (!s) return;
   running = true;
+  try { await runSearch(s); } catch (e: any) {
+    // An unexpected error must not leave the queue stuck: mark this search failed and carry on with the next one.
+    db.updateSearch(s.id, { status: 'failed', error: String(e?.message ?? e).slice(0, 300), finished_at: db.now() });
+  } finally {
+    running = false;
+    notify('searches');
+  }
+}
+
+async function runSearch(s: NonNullable<ReturnType<typeof db.nextQueuedSearch>>) {
   const settings = load();
   const sources = JSON.parse(s.sources) as string[];
   const cp: Checkpoint = { done: [], areas: {}, seen: {}, ...JSON.parse(s.checkpoint || '{}') };
@@ -250,8 +260,6 @@ async function runSearches() {
   }
   if (cancelSearch !== s.id) { db.updateSearch(s.id, { status: errors.length && !found ? 'failed' : 'done', error: errors.join(' · '), finished_at: db.now() }); db.emit(null, 'search_done', `${s.category} in ${s.place}: ${added} new`); }
   if (s.watch_id && cancelSearch !== s.id) db.raw().prepare('UPDATE watches SET runs = runs + 1 WHERE id = ?').run(s.watch_id);
-  running = false;
-  notify('searches');
   void runEnrichment();
 }
 
@@ -339,7 +347,7 @@ export async function runEnrichment(ids?: number[]) {
   if (!ids && !settings.enrich.auto) return;
   const pick = () => (ids
     ? (ids.length ? db.getLead(ids.shift()!) : undefined)
-    : (db.raw().prepare(`SELECT * FROM leads WHERE source <> 'reddit' AND (enriched_at IS NULL
+    : (db.raw().prepare(`SELECT * FROM leads WHERE source NOT IN ('reddit', 'sample') AND (enriched_at IS NULL
         OR (enrich_tries BETWEEN 1 AND 2 AND audit LIKE '{"error"%' AND enriched_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-' || (enrich_tries * 6) || ' hours')))
       ORDER BY enriched_at IS NOT NULL, id LIMIT 1`).get() as db.Lead | undefined));
   while (enriching < 6) {
