@@ -47,6 +47,9 @@ const JOBS = [
   { title: 'React Native Developer', company: 'Pinecone Apps', location: 'Remote', workplace: 'remote', type: 'Full-time', level: 'Senior', salary: '$110,000 – $140,000', status: 'Saved', match: 69 },
 ];
 
+// Fictional contact people, one for every other business.
+const CONTACTS: [string, string][] = [['Maya Lin', 'Practice manager'], ['Daniel Ortiz', 'Owner'], ['Priya Shah', 'Office manager'], ['Tom Becker', 'Owner'], ['Sara Haddad', 'Marketing lead'], ['Omar Khan', 'Managing partner'], ['Lena Fischer', 'Owner'], ['Ali Raza', 'Director'], ['Grace Wu', 'Studio manager'], ['Hamza Iqbal', 'Owner'], ['Nadia Aziz', 'Clinic manager']];
+
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const daysAgo = (d: number, h = 10) => new Date(Date.now() - d * 864e5 - h * 36e5).toISOString();
 const daysAhead = (d: number) => new Date(Date.now() + d * 864e5).toISOString();
@@ -74,6 +77,7 @@ export function loadSample() {
         socials: JSON.stringify({ instagram: `https://instagram.com/${slug(name)}` }),
         email_status: i % 3 === 0 ? 'verified' : 'mx-ok', email_checked_at: daysAgo(i % 9),
         source: SAMPLE_SOURCE, source_ref: `sample-${i}`, tags: SAMPLE_TAG, needs,
+        ...(i % 2 === 0 ? { contact_name: CONTACTS[i / 2][0], contact_role: CONTACTS[i / 2][1] } : {}),
         fit: Math.max(35, Math.min(95, Math.round(55 + (5 - rating) * 18 + findings.length * 6))),
         audit: JSON.stringify({ facts: { https, mobile: !needs.includes('mobile'), contactForm: !needs.includes('contact form') }, findings }),
         provenance: JSON.stringify({ listing: { source: SAMPLE_TAG, at: daysAgo(i % 28) }, emails: { [email]: `https://${domain}/contact` } }),

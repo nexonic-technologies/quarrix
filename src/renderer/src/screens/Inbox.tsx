@@ -11,7 +11,7 @@ export function Metrics({ tick }: { tick: number }) {
   const [m, setM] = useState<any>(null);
   useEffect(() => { call('outreach:metrics').then(setM); }, [tick]);
   if (!m) return null;
-  const pct = (n: number) => (m.sent ? `${Math.round((n / m.sent) * 1000) / 10}%` : '–');
+  const pct = (n: number) => (m.sent ? `${Math.round((n / m.sent) * 1000) / 10}%` : '');
   return (
     <>
     <div className="metrics-strip">
@@ -19,7 +19,7 @@ export function Metrics({ tick }: { tick: number }) {
         <div key={k as string}><b>{(n as number)?.toLocaleString?.() ?? n}</b><span>{k}{p ? ` · ${p}` : ''}</span></div>
       ))}
     </div>
-    {(m.mailboxes?.length > 1 || m.ab?.p !== undefined && (m.variants?.A?.sent || m.variants?.B?.sent)) && (
+    {(m.mailboxes?.length > 1 || (m.ab?.p !== undefined && Boolean(m.variants?.A?.sent || m.variants?.B?.sent))) && (
       <div className="row small" style={{ gap: 12, flexWrap: 'wrap', margin: '-4px 0 10px' }}>
         {m.mailboxes?.length > 1 && m.mailboxes.map((b: any) => <span key={b.id} className="tag" title={b.from}>{b.label}: {b.sentToday}/{b.cap} today, {b.replies} replied{b.approved ? '' : ' (not approved)'}</span>)}
         {(m.variants?.A?.sent > 0 || m.variants?.B?.sent > 0) && <span className="tag" title={`A: ${m.variants.A.subject}\nB: ${m.variants.B.subject}`}>Subject test: A {Math.round(m.ab.ra * 100)}% vs B {Math.round(m.ab.rb * 100)}% replies · {m.ab.note}</span>}

@@ -44,7 +44,7 @@ export function Signals({ tick, go }: { tick: number; go: (s: Screen) => void })
         <div className="sig-radar" aria-hidden><i /><i /><i /><b /><span className="dot d1" /><span className="dot d2" /><span className="dot d3" /></div>
         <div className="grow">
           <span className="eyebrow"><Radar size={13} /> Buying signals radar</span>
-          <h2><CountUp to={list.length} /> signals · <span className="hot-n"><CountUp to={hot} /> hot</span></h2>
+          <h2><CountUp to={list.length} /> signals · <span className={hot ? 'hot-n' : 'muted'}><CountUp to={hot} /> hot</span></h2>
           <p className="muted">Quarrix checks your leads' websites, certificates, domains, ratings and hiring pages, and watches for new businesses, so you reach out at the right moment.</p>
         </div>
         <button className="btn primary" disabled={scanning} onClick={async () => { setScanning(true); toast.push('Scanning your leads. Signals appear as they are found.'); await call('signals:run'); setScanning(false); load(); }}>{scanning ? <><span className="spinner sm" /> Scanning…</> : <><RefreshCw size={14} /> Scan now</>}</button>

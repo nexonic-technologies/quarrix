@@ -114,20 +114,12 @@ export function CountUp({ to }: { to: number }) {
 
 /* Friendly empty-state picture: a card stack with a magnifier and sparkles. */
 export function EmptyArt({ size = 132 }: { size?: number }) {
+  const d = Math.round(size * 0.36);
   return (
-    <svg className="empty-art" width={size} height={size * 0.8} viewBox="0 0 160 128" aria-hidden>
-      <defs>
-        <linearGradient id="ea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c4b5fd" /><stop offset="1" stopColor="#f0abfc" /></linearGradient>
-        <linearGradient id="eb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#67e8f9" /><stop offset="1" stopColor="#8b5cf6" /></linearGradient>
-      </defs>
-      <rect x="22" y="30" width="96" height="70" rx="14" fill="var(--panel-2)" stroke="var(--line)" transform="rotate(-6 70 65)" />
-      <rect x="36" y="22" width="96" height="70" rx="14" fill="var(--panel)" stroke="var(--line)" />
-      <circle cx="56" cy="44" r="9" fill="url(#ea)" />
-      <rect x="72" y="38" width="44" height="6" rx="3" fill="var(--line)" /><rect x="72" y="49" width="30" height="5" rx="2.5" fill="var(--line)" />
-      <rect x="48" y="66" width="70" height="6" rx="3" fill="var(--line)" /><rect x="48" y="77" width="50" height="6" rx="3" fill="var(--line)" />
-      <g className="float"><circle cx="122" cy="88" r="16" fill="none" stroke="url(#eb)" strokeWidth="6" /><path d="M134 100l12 12" stroke="url(#eb)" strokeWidth="7" strokeLinecap="round" /></g>
-      <path className="twinkle" d="M24 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#a78bfa" />
-      <path className="twinkle t2" d="M142 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#22d3ee" />
+    <svg className="empty-art" width={d} height={d} viewBox="0 0 48 48" aria-hidden>
+      <rect x="0.5" y="0.5" width="47" height="47" rx="11" fill="var(--panel-2)" stroke="var(--line)" />
+      <circle cx="22" cy="22" r="8" fill="none" stroke="var(--ink-3)" strokeWidth="2.2" />
+      <path d="M28 28l6 6" stroke="var(--ink-3)" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
