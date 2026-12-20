@@ -1,4 +1,9 @@
 plugins { id 'com.android.application' }
+
+// Release signing comes only from the environment (the Android release workflow);
+// local and CI validation builds stay unsigned. Never commit a keystore.
+def releaseKeystore = System.getenv('QUARRIX_KEYSTORE')
+
 android {
     namespace 'com.nexonic.quarrix'
     compileSdk 36
@@ -10,5 +15,20 @@ android {
         versionName '1.0.0'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    buildTypes { release { minifyEnabled false } }
+    if (releaseKeystore) {
+        signingConfigs {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('QUARRIX_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('QUARRIX_KEY_ALIAS')
+                keyPassword System.getenv('QUARRIX_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (releaseKeystore) { signingConfig signingConfigs.release }
+        }
+    }
 }
