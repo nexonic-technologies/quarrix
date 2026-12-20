@@ -109,7 +109,11 @@ export async function overpass(q: string, timeout: number, request=fetchText, wa
           if (Array.isArray(data.elements) && !data.remark) return r;
           if(data.remark) return { ...r, ok: false, status: 502, why: 'returned an incomplete result; try a smaller area' };
           return {...r,ok:false,status:502,why:'returned an unexpected response'};
-        } catch { return {...r,ok:false,status:502,why:'returned an unreadable response'}; }
+        } catch {
+          // An HTML page instead of JSON is the server's overload page, not a refusal: try the other public server once.
+          r = { ...r, ok: false, status: 502, why: 'returned an unreadable response' };
+          continue;
+        }
       }
       // Explicit access refusals and rate limits must not be routed around via another endpoint.
       if (r.status!==0 && (r.status<500 || ![500,502,503,504].includes(r.status))) return r;

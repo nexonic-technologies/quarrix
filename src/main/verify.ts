@@ -46,7 +46,7 @@ export async function verifyLeads(ids: number[], progress: (done: number, total:
   const out = { checked: 0, verified: 0, invalid: 0, skipped: 0, errors: [] as string[] };
   for (const [i, id] of ids.entries()) {
     const lead = db.getLead(id);
-    if (!lead?.email) { out.skipped++; continue; }
+    if (!lead?.email || lead.source === 'sample') { out.skipped++; continue; }
     try {
       const r = await checkEmail(lead.email, true, true);
       db.updateLead(id, { email_status: r.status, email_checked_at: r.at });

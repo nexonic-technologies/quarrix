@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import * as db from '../../src/main/db';
 import * as crm from '../../src/main/crm';
 import * as demo from '../../src/main/demo';
+import { sourceInfo } from '../../src/main/sources/catalog';
 
 before(() => { db.openDb(join(process.env.QUARRIX_TEST_DIR!, 'sample.db')); crm.migrate(); });
 
@@ -22,6 +23,11 @@ test('sample data fills every main screen and is graded like real leads', () => 
   assert.equal((crm.listTasks({ open: true }) as any[]).length, 6);
   assert.equal(db.savedJobs().filter((j: any) => j.id.startsWith('sample-')).length, 6);
   assert.throws(() => demo.loadSample(), /already loaded/);
+  // Sample records are never contacted, exported or checked online.
+  assert.equal(sourceInfo('sample')?.contact, false);
+  assert.equal(sourceInfo('sample')?.export, false);
+  assert.match(db.blockOf(leads[0]), /terms of the source/);
+  assert.equal((db.raw().prepare("SELECT COUNT(*) n FROM leads WHERE source = 'sample' AND enriched_at IS NULL").get() as any).n, 0);
 
   demo.removeSample();
   assert.equal(demo.hasSample(), false);

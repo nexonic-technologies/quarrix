@@ -169,6 +169,7 @@ function registerIpc() {
     const id = mail.senderId(e);
     if (!id || !id.includes('@')) throw new Error('Set the email address you send from first.');
     if (!load().profile.name || !load().profile.company) throw new Error('Add your name and company under "You and your offer" first, so people know who is writing.');
+    if (!String(load().profile.address ?? '').trim()) throw new Error('Add your postal address under "You and your offer" first. Sales emails must include it in the US, Canada and many other countries.');
     save({ email: { authorizedAt: db.now(), authorizedFrom: id, pausedReason: '' } });
     return id;
   });
