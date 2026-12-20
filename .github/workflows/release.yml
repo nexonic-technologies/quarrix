@@ -273,7 +273,14 @@ jobs:
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', TAG: '${{ needs.version.outputs.tag }}', REPO: '${{ github.repository }}' }
         run: |
           {
-            if [ "$TAG" = v4.0.0 ]; then
+            if [ "$TAG" = v4.1.0 ]; then
+              echo "## Quarrix 4.1 — A calmer look and sample data"
+              echo
+              echo "- A cleaner, quieter interface: one accent colour, neutral surfaces and thin borders, straight-line charts and a denser lead list. Decorative animations are gone."
+              echo "- Try Quarrix before your first search: add sample data from the last setup step or Settings → Pipeline and data, and remove it in one click."
+              echo "- Everything stays on your computer, as before."
+              echo
+            elif [ "$TAG" = v4.0.0 ]; then
               echo "## Quarrix Desktop 4.0 — Performance & Verified Intelligence"
               echo
               echo "- Desktop-only distribution; international job deduplication, accurate provider errors and prompt timer cleanup."

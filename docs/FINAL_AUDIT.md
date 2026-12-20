@@ -1,5 +1,11 @@
 # Final audit
 
+## v4.1.0
+
+- Interface: a design-system layer replaces gradient surfaces, glow, orbiting hero art and rainbow bars with one accent colour, neutral surfaces and hairline borders; charts draw straight lines between real values.
+- Sample data (QF-115): fictional businesses on .example addresses, deals, tasks and saved jobs, tagged and removable in one click without touching real records (test/int/sample.int.ts).
+- Local checks: typecheck, 118 unit tests, 84 integration tests and production build passed; PR CI including desktop checks passed. Installer smoke tests run in the release workflow.
+
 ## v4.0.0 (released 24 Nov 2026)
 
 - Desktop-only distribution. The web edition and its server code were removed in #33; there is no hosted version.
