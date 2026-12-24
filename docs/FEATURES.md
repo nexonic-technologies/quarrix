@@ -19,7 +19,7 @@ Everything Quarrix does, in detail. Back to the [README](../README.md).
 - **Fill in the details.** For each business it visits the business's own website for published email addresses, phone numbers and social profiles, reads its address details, and checks the site (HTTPS, mobile-ready, outdated footer, contact form, optional Google PageSpeed score).
 - **Your database, on your computer.** Search, filter, tag, add notes and track each lead from New to Won. Duplicates are merged automatically.
 - **Import and export.** Bring in CSV, Excel, JSON or PDF lists; export to Excel, CSV or JSON.
-- **Personal emails.** Describe what you offer once. Quarrix drafts an email and follow-ups for each business, using any model you choose (Anthropic, OpenAI, Gemini, OpenRouter, Groq) or a free model running on your own computer (Ollama, LM Studio). No model? It uses clean built-in templates.
+- **Personal emails.** Describe what you offer once. Quarrix drafts an email and follow-ups for each business, using any model you choose, with your own key, or a free model running on your own computer (Ollama, LM Studio). No model? It uses clean built-in templates.
 - **Careful sending.** Emails go from your own Gmail, Outlook or SMTP mailbox, in the recipient's working hours, with a daily limit that grows slowly. Follow-ups stop by themselves when someone replies, bounces or asks to stop.
 - **Client workspaces.** Agencies keep each client's leads, deals, tasks, messages, exports, syncs, automations and webhooks apart; inside a client workspace nothing from another client can be seen or changed.
 - **Six languages.** English, Urdu, Arabic (right to left), Spanish, French and German across every screen (machine translation, native review welcome).
