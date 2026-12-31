@@ -2,7 +2,7 @@
 // need help, and tells you right away. Every signal comes from a real check, never a guess.
 import { Notification } from 'electron';
 import * as tls from 'node:tls';
-import * as cheerio from 'cheerio';
+import { readPage } from './html';
 import * as db from './db';
 import * as jobs from './jobs';
 import { load } from './settings';
@@ -61,7 +61,7 @@ export async function checkLead(lead: db.Lead) {
       add({ lead_id: lead.id, type: 'slow_site', level: 'info', title: `${lead.name}'s site is slow`, detail: `The home page took ${(page.ms / 1000).toFixed(1)} s to respond.`, key: `slow:${lead.id}:${month}` });
     // Hiring for roles you could do for them.
     if (page?.ok) {
-      const $ = cheerio.load(page.text);
+      const $ = readPage(page.text);
       const careers = $('a[href]').filter((_, a) => /career|jobs|join[- ]?(our|the)[- ]?team|we.?re hiring|vacanc/i.test(`${$(a).text()} ${$(a).attr('href')}`)).first();
       const text = $('body').text();
       const role = text.match(ROLES)?.[0];

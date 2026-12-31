@@ -1,6 +1,6 @@
 // Business directories: Yelp (many countries), Yellow Pages (US) and Yell (UK).
 // They change their pages often; each one fails on its own without stopping the search.
-import * as cheerio from 'cheerio';
+import { readPage } from '../html';
 import { pageHtml } from './gmaps';
 import { sleep } from '../util';
 import type { Candidate, Progress } from './types';
@@ -10,7 +10,7 @@ const base = (c: Partial<Candidate>): Candidate => ({ source: 'yelp', source_ref
 async function yelp(category: string, place: string, limit: number, progress: Progress) {
   const out: Candidate[] = [];
   for (let start = 0; start < 240 && out.length < limit; start += 10) {
-    const $ = cheerio.load(await pageHtml(`https://www.yelp.com/search?find_desc=${encodeURIComponent(category)}&find_loc=${encodeURIComponent(place)}&start=${start}`, 'main', 1500));
+    const $ = readPage(await pageHtml(`https://www.yelp.com/search?find_desc=${encodeURIComponent(category)}&find_loc=${encodeURIComponent(place)}&start=${start}`, 'main', 1500));
     const links = new Map<string, string>();
     $('a[href^="/biz/"]').each((_, a) => {
       const href = ($(a).attr('href') ?? '').split('?')[0];
@@ -22,7 +22,7 @@ async function yelp(category: string, place: string, limit: number, progress: Pr
       if (out.length >= limit) break;
       let phone = '', website = '', address = '';
       try {
-        const b = cheerio.load(await pageHtml(`https://www.yelp.com${href}`, 'main', 800));
+        const b = readPage(await pageHtml(`https://www.yelp.com${href}`, 'main', 800));
         const text = b('main').text();
         phone = text.match(/\(\d{3}\)\s?\d{3}-\d{4}|\+\d[\d\s-]{7,}/)?.[0] ?? '';
         const redir = b('a[href*="biz_redir"]').attr('href') ?? '';
@@ -41,7 +41,7 @@ async function yelp(category: string, place: string, limit: number, progress: Pr
 async function yellowPages(category: string, place: string, limit: number, progress: Progress) {
   const out: Candidate[] = [];
   for (let page = 1; page <= 30 && out.length < limit; page++) {
-    const $ = cheerio.load(await pageHtml(`https://www.yellowpages.com/search?search_terms=${encodeURIComponent(category)}&geo_location_terms=${encodeURIComponent(place)}&page=${page}`, '.search-results, body'));
+    const $ = readPage(await pageHtml(`https://www.yellowpages.com/search?search_terms=${encodeURIComponent(category)}&geo_location_terms=${encodeURIComponent(place)}&page=${page}`, '.search-results, body'));
     const rows = $('.result .info, .srp-listing .info');
     if (!rows.length) break;
     rows.each((_, el) => {
@@ -63,7 +63,7 @@ async function yellowPages(category: string, place: string, limit: number, progr
 async function yell(category: string, place: string, limit: number, progress: Progress) {
   const out: Candidate[] = [];
   for (let page = 1; page <= 20 && out.length < limit; page++) {
-    const $ = cheerio.load(await pageHtml(`https://www.yell.com/ucs/UcsSearchAction.do?keywords=${encodeURIComponent(category)}&location=${encodeURIComponent(place)}&pageNum=${page}`, 'body'));
+    const $ = readPage(await pageHtml(`https://www.yell.com/ucs/UcsSearchAction.do?keywords=${encodeURIComponent(category)}&location=${encodeURIComponent(place)}&pageNum=${page}`, 'body'));
     const rows = $('.businessCapsule, [data-tracking="businessCapsule"]');
     if (!rows.length) break;
     rows.each((_, el) => {
@@ -91,7 +91,7 @@ async function hotfrog(category: string, place: string, country: string, limit: 
   const slug = (x: string) => x.toLowerCase().replace(/,.*$/, '').trim().replace(/[^a-z0-9]+/g, '-');
   const out: Candidate[] = [];
   for (let page = 1; page <= 15 && out.length < limit; page++) {
-    const $ = cheerio.load(await pageHtml(`https://${host}/search/${slug(place)}/${slug(category)}${page > 1 ? `/${page}` : ''}`, '.entity-data, body', 900));
+    const $ = readPage(await pageHtml(`https://${host}/search/${slug(place)}/${slug(category)}${page > 1 ? `/${page}` : ''}`, '.entity-data, body', 900));
     const cards = $('.entity-data');
     if (!cards.length) break;
     let fresh = 0;
