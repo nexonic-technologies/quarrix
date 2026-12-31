@@ -1,5 +1,7 @@
 # Quarrix backlog status (QF-001 to QF-124)
 
+**v4.1.2 (Dec 2026):** web pages are read by our own small reader on current libraries instead of cheerio, whose parts had known security holes (#47).
+
 **v4.1.1 (Dec 2026):** interface audit fixes (#41) and code audit guards (#42): sample data never contacted or checked online, search queue recovers from errors, postal address required to send, Overpass server fallback.
 
 **v4.1.0 released (20 Dec 2026):** calmer interface (one accent colour, neutral surfaces, no decorative animation) and one-click sample data (QF-115). Release verification runs in the release workflow.
