@@ -2,7 +2,7 @@
 import { app } from 'electron';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, basename, join } from 'node:path';
-import * as cheerio from 'cheerio';
+import { readPage } from './html';
 import { Document, Packer, Paragraph, TextRun, HeadingLevel } from 'docx';
 import { complete, parseJson, tier } from './ai';
 import { pdfText } from './importexport';
@@ -102,7 +102,7 @@ export async function jobText(job: Job) {
   try {
     const r = await fetchText(job.url, { ua: UA, timeout: 20000,allowUrl:u=>!manualJobBoard(u) });
     if (!r.ok || NOT_A_JOB_PAGE.test(r.text.slice(0, 20000))) return job.snippet;
-    const $ = cheerio.load(r.text);
+    const $ = readPage(r.text);
     $('script, style, noscript, template, iframe, svg, nav, header, footer, meta, link').remove();
     const t = ($('.show-more-less-html__markup').text() || $('main').text() || $('body').text()).replace(/\s+/g, ' ').trim();
     // Never show markup as a description.

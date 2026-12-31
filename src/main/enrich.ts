@@ -1,6 +1,6 @@
 // Visit a business's own website (home + contact/about pages) for its published emails, phones, social links and site facts.
 import { actionLinks, detectTech, schemaDetails } from './intel';
-import * as cheerio from 'cheerio';
+import { readPage } from './html';
 import { promises as dns } from 'node:dns';
 import { domainOf, fetchText, isPlatformHost, normalizePhone } from './util';
 
@@ -70,7 +70,7 @@ export async function enrichWebsite(website: string, country: string, pages = 3)
 
   const htmls = [home.text];
   const urls = [home.url];
-  const $ = cheerio.load(home.text);
+  const $ = readPage(home.text);
   const links = new Map<string, number>();
   $('a[href]').each((_, a) => {
     const href = String($(a).attr('href') ?? '');
@@ -146,7 +146,7 @@ export async function enrichWebsite(website: string, country: string, pages = 3)
     const mine = uniqueEmails.find((e) => e.split('@')[0].includes(first));
     if (mine) uniqueEmails = [mine, ...uniqueEmails.filter((e) => e !== mine)];
   }
-  const text = htmls.map((h) => cheerio.load(h)('body').text()).join('\n').replace(/\s+/g, ' ').slice(0, 6000);
+  const text = htmls.map((h) => readPage(h)('body').text()).join('\n').replace(/\s+/g, ' ').slice(0, 6000);
   return { ok: true, website: home.url, domain, emails: uniqueEmails, email: uniqueEmails[0] ?? '', phones: [...phones].filter(Boolean), socials, facts, schema, contact, text, emailSources, tech: detectTech(all), links: actionLinks(anchors), people, extra: schemaDetails(nodes, home.text) };
 }
 
@@ -156,7 +156,7 @@ const NAME = "(?:Dr\\.?\\s)?[A-Z][a-z'’-]+(?:\\s[A-Z][a-z'’-]+){1,2}";
 /** The owner or a decision maker named on the site, from structured data or "Name, Founder" patterns. */
 export function findContact(htmls: string[], schema: Record<string, string>) {
   if (schema.contactName) return { name: schema.contactName, role: schema.contactRole || 'Founder' };
-  const text = htmls.map((h) => cheerio.load(h)('body').text()).join(' ').replace(/\s+/g, ' ');
+  const text = htmls.map((h) => readPage(h)('body').text()).join(' ').replace(/\s+/g, ' ');
   const a = text.match(new RegExp(`(${NAME})\\s*[,–—|-]\\s*(${ROLES})\\b`));
   const tidy = (n: string) => n.replace(/^(Meet|Our|The|By|With|Contact|About|Dear|Call|Email|Ask|Hi|Hello)\s+/i, '').trim();
   if (a && tidy(a[1]).includes(' ')) return { name: tidy(a[1]), role: a[2] };

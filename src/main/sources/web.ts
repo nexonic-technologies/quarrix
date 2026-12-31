@@ -1,5 +1,5 @@
 // Web search engines (Bing and DuckDuckGo): finds businesses that are missing from the maps, with their websites.
-import * as cheerio from 'cheerio';
+import { readPage } from '../html';
 import { domainOf, fetchText, isPlatformHost, sleep, UA } from '../util';
 import type { Candidate, Progress } from './types';
 
@@ -19,13 +19,13 @@ export function clean(title: string, domain = '') {
 
 export async function bing(q: string, page: number) {
   const r = await fetchText(`https://www.bing.com/search?q=${encodeURIComponent(q)}&first=${page * 10 + 1}&setlang=en`, { ua: UA, timeout: 20000 });
-  const $ = cheerio.load(r.text);
+  const $ = readPage(r.text);
   return $('li.b_algo').map((_, li) => ({ title: $(li).find('h2').text().trim(), url: $(li).find('h2 a').attr('href') ?? '' })).get();
 }
 
 export async function ddg(q: string, page: number) {
   const r = await fetchText(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}${page ? `&s=${page * 30}` : ''}`, { ua: UA, timeout: 20000 });
-  const $ = cheerio.load(r.text);
+  const $ = readPage(r.text);
   return $('a.result__a').map((_, a) => {
     let url = $(a).attr('href') ?? '';
     const m = url.match(/uddg=([^&]+)/);

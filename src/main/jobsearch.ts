@@ -1,6 +1,6 @@
 // Job search for job seekers: many public job boards at once, with LinkedIn-style filters.
 // Every source is optional; one failing never stops the others.
-import * as cheerio from 'cheerio';
+import { readPage } from './html';
 import { BOT_UA, fetchText, UA } from './util';
 import { complete, parseJson, tier } from './ai';
 import { runtimeSettings as load, type Settings } from './settings';
@@ -15,7 +15,7 @@ export type JobQuery = {
 };
 export type JobList = Job[] & { partialReason?: string };
 
-const strip = (h: string) => cheerio.load(`<div>${h ?? ''}</div>`)('div').text().replace(/\s+/g, ' ').trim();
+const strip = (h: string) => readPage(`<div>${h ?? ''}</div>`)('div').text().replace(/\s+/g, ' ').trim();
 const iso = (v: unknown) => { const d = typeof v === 'number' ? new Date(v < 1e12 ? v * 1000 : v) : new Date(String(v)); return isNaN(+d) ? '' : d.toISOString(); };
 const money = (min?: number, max?: number, cur = 'USD') => (min || max ? `${cur} ${[min, max].filter(Boolean).map((n) => Math.round(Number(n) / 1000) + 'k').join('–')}` : '');
 export function levelOf(title: string) {
@@ -86,7 +86,7 @@ const SOURCES: Record<string, (q: JobQuery) => Promise<Job[]>> = {
     // The RSS feed works without an account, unlike the JSON API.
     const r = await fetchText(`https://www.reddit.com/r/forhire+hiring+jobbit+remotejs+RemoteJobs+freelance_forhire/search.rss?q=${encodeURIComponent(`${q.keywords} hiring`)}&restrict_sr=1&sort=new&t=month&limit=100`, { ua: UA, timeout: 20000 });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const $ = cheerio.load(r.text, { xmlMode: true });
+    const $ = readPage(r.text, { xmlMode: true });
     return $('entry').map((_, e) => {
       const title = $(e).find('title').text().trim();
       const body = strip($(e).find('content').text());
@@ -102,7 +102,7 @@ Object.assign(SOURCES, {
   async weworkremotely(q: JobQuery) {
     const r = await fetchText('https://weworkremotely.com/remote-jobs.rss', { ua: BOT_UA, timeout: 20000 });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const $ = cheerio.load(r.text, { xmlMode: true });
+    const $ = readPage(r.text, { xmlMode: true });
     const kw = q.keywords.toLowerCase().split(/\s+/).filter(Boolean);
     return $('item').map((_, it) => {
       const t = $(it).find('title').text();

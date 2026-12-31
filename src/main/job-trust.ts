@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio';
+import { readPage } from './html';
 import { fetchText, BOT_UA } from './util';
 import { detectAts, postingState } from './ats';
 import { NOT_A_JOB_PAGE } from './resume';
@@ -15,7 +15,7 @@ export async function checkJobTrust(job: TrustJob, employerUrl = ''): Promise<Tr
     const u = webUrl(final); evidence.secure = u?.protocol === 'https:'; evidence.listingHost = u?.hostname ?? '';
     if (r.status === 404 || r.status === 410) evidence.listing = 'closed';
     else if (r.ok && /html|text\/plain/i.test(r.type) && !NOT_A_JOB_PAGE.test(r.text.slice(0, 20000))) {
-      const $ = cheerio.load(r.text); $('script,style,template,noscript,nav,header,footer').remove();
+      const $ = readPage(r.text); $('script,style,template,noscript,nav,header,footer').remove();
       text = ($('main').text() || $('body').text()).replace(/\s+/g, ' ').trim().slice(0, 20000);
       evidence.titleMatch = mentions(text, job.title);
       evidence.companyMatch = mentions(text, job.company);
@@ -28,7 +28,7 @@ export async function checkJobTrust(job: TrustJob, employerUrl = ''): Promise<Tr
     const r = await fetchText(employer.href, { ua: BOT_UA, timeout: 15000, maxBytes: 1_500_000,allowUrl:u=>!manualJobBoard(u) });
     const u = webUrl(r.url); evidence.employerHost = u?.hostname ?? '';
     if (r.ok && u?.protocol === 'https:' && /html/i.test(r.type) && !NOT_A_JOB_PAGE.test(r.text.slice(0, 20000)) && !detectAts(r.url) && postingKey(r.url) !== postingKey(final) && postingKey(r.url) !== postingKey(job.url)) {
-      const $ = cheerio.load(r.text);
+      const $ = readPage(r.text);
       const targets = new Set([postingKey(job.url), postingKey(final)].filter(Boolean));
       const linked = $('a[href]').toArray().slice(0, 3000).some(a => { try { return targets.has(postingKey(new URL($(a).attr('href')!, r.url).href)); } catch { return false; } });
       $('script,style,template,noscript').remove();
