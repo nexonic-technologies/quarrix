@@ -273,7 +273,13 @@ jobs:
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', TAG: '${{ needs.version.outputs.tag }}', REPO: '${{ github.repository }}' }
         run: |
           {
-            if [ "$TAG" = v4.1.1 ]; then
+            if [ "$TAG" = v4.1.2 ]; then
+              echo "## Quarrix 4.1.2 — Security update"
+              echo
+              echo "- Quarrix reads web pages and job feeds with current, maintained libraries. The older one it used had parts with known security holes: a page made on purpose could slow the app down or stop it."
+              echo "- Search results, website checks and job listings work as before."
+              echo
+            elif [ "$TAG" = v4.1.1 ]; then
               echo "## Quarrix 4.1.1 — Polish and reliability"
               echo
               echo "- Tidier screens: aligned filters and search fields, calmer grade badges, quieter empty screens and no stray numbers."
